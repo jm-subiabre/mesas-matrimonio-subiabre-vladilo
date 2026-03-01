@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrimonio Vladilo · Tu Mesa</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D4A0;
+    --gold-dark: #9A7535;
+    --cream: #FAF7F2;
+    --dark: #1A1610;
+    --warm-gray: #6B5E4E;
+    --card-bg: #FFFDF8;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── BACKGROUND TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    text-align: center;
+    padding: 3.5rem 2rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    color: var(--dark);
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold-dark);
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--warm-gray);
+    margin-top: 0.5rem;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem auto;
+    max-width: 260px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+  .divider-star { color: var(--gold); font-size: 0.6rem; }
+
+  /* ─── MAIN CONTAINER ─── */
+  .container {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── SEARCH CARD ─── */
+  .search-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 8px 40px rgba(26,22,16,0.07), 0 2px 8px rgba(201,168,76,0.08);
+    position: relative;
+  }
+
+  .search-card::before {
+    content: '';
+    position: absolute;
+    top: 6px; left: 6px; right: -6px; bottom: -6px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .field-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (max-width: 440px) {
+    .field-group { grid-template-columns: 1fr; }
+  }
+
+  .field {
+    position: relative;
+  }
+
+  label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 0.5rem;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input[type="text"]:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+  }
+
+  input[type="text"]::placeholder { color: rgba(107,94,78,0.4); font-style: italic; font-size: 1rem; }
+
+  /* Autocomplete dropdown */
+  .suggestions-list {
+    display: none;
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0; right: 0;
+    background: var(--card-bg);
+    border: 1px solid var(--gold-light);
+    border-top: none;
+    border-radius: 0 0 2px 2px;
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: 0 8px 24px rgba(26,22,16,0.1);
+  }
+
+  .suggestions-list.active { display: block; }
+
+  .suggestion-item {
+    padding: 0.65rem 1rem;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--dark);
+    transition: background 0.15s;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .suggestion-item:last-child { border-bottom: none; }
+  .suggestion-item:hover, .suggestion-item.active { background: rgba(201,168,76,0.1); color: var(--gold-dark); }
+
+  .suggestion-item mark {
+    background: none;
+    color: var(--gold-dark);
+    font-weight: 600;
+  }
+
+  /* ─── BUTTON ─── */
+  .btn-buscar {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border: none;
+    border-radius: 1px;
+    color: white;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+    margin-top: 0.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-buscar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .btn-buscar:hover:not(:disabled)::before { opacity: 1; }
+  .btn-buscar:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(154,117,53,0.35); }
+  .btn-buscar:active:not(:disabled) { transform: translateY(0); }
+
+  .btn-buscar:disabled {
+    background: linear-gradient(135deg, #C8B89A, #D4C4A0);
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  /* ─── RESULT PANEL ─── */
+  .result-panel {
+    display: none;
+    margin-top: 2rem;
+    animation: fadeSlideUp 0.5s ease both;
+  }
+
+  .result-panel.visible { display: block; }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .result-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--dark);
+    margin-bottom: 0.25rem;
+  }
+
+  .mesa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: white;
+    padding: 0.6rem 1.5rem;
+    border-radius: 1px;
+    margin-top: 0.5rem;
+  }
+
+  .mesa-label {
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .mesa-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .companion-box {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    padding: 0.9rem 1.2rem;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .companion-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .companion-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--dark);
+  }
+
+  /* ─── SALON MAP ─── */
+  .map-section {
+    margin-top: 2rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  .map-title {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .salon-map {
+    width: 100%;
+    background: #FBF4E4;
+    border: 2px solid #5C4A2A;
+    border-radius: 2px;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .salon-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Room labels */
+  .room-label {
+    position: absolute;
+    font-size: clamp(5px, 1.1vw, 9px);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: #5C4A2A;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Sections */
+  .salon-section {
+    position: absolute;
+    background: rgba(200,150,60,0.15);
+    border: 1px solid rgba(200,150,60,0.4);
+    border-radius: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .salon-section span {
+    font-size: clamp(5px, 1vw, 8px);
+    font-weight: 500;
+    color: #7A5A20;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .section-honor {
+    background: rgba(201,168,76,0.25);
+    border-color: var(--gold);
+  }
+
+  .section-honor span { color: var(--gold-dark); font-weight: 600; }
+
+  /* Tables */
+  .table-dot {
+    position: absolute;
+    width: clamp(22px, 4.2vw, 34px);
+    height: clamp(22px, 4.2vw, 34px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #D4A843, #9A7535);
+    border: 2px solid #7A5520;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 2;
+  }
+
+  .table-dot:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 4px 12px rgba(154,117,53,0.5);
+  }
+
+  .table-dot.highlight {
+    background: radial-gradient(circle at 35% 35%, #FFD700, #C9A000);
+    border-color: #7A6000;
+    box-shadow: 0 0 0 4px rgba(255,215,0,0.3), 0 4px 16px rgba(201,168,0,0.6);
+    transform: translate(-50%, -50%) scale(1.25);
+    animation: pulse 1.5s ease infinite;
+    z-index: 10;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(255,215,0,0.3), 0 4px 16px rgba(201,168,0,0.6); }
+    50% { box-shadow: 0 0 0 8px rgba(255,215,0,0.15), 0 4px 20px rgba(201,168,0,0.8); }
+  }
+
+  .table-dot span {
+    font-size: clamp(7px, 1.3vw, 11px);
+    font-weight: 600;
+    color: white;
+    line-height: 1;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    letter-spacing: -0.02em;
+    pointer-events: none;
+  }
+
+  .honor-dot {
+    width: clamp(30px, 5.5vw, 46px);
+    height: clamp(18px, 2.8vw, 24px);
+    border-radius: 3px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border: 2px solid var(--gold-dark);
+    transform: translate(-50%, -50%);
+  }
+
+  .honor-dot span {
+    font-size: clamp(6px, 1.1vw, 9px);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* Structural elements */
+  .pista-baile {
+    position: absolute;
+    background: rgba(120,100,60,0.08);
+    border: 1.5px dashed rgba(120,100,60,0.3);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pista-baile span {
+    font-size: clamp(5px, 1vw, 8px);
+    color: #8A7050;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 300;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .barra-bar {
+    position: absolute;
+    background: #5C4A2A;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .barra-bar span {
+    font-size: clamp(5px, 1vw, 7px);
+    color: white;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .hall-ingreso {
+    position: absolute;
+    background: rgba(200,180,130,0.2);
+    border: 1px solid rgba(120,100,60,0.3);
+    border-radius: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hall-ingreso span {
+    font-size: clamp(5px, 1vw, 8px);
+    color: #7A6040;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 400;
+  }
+
+  .postre-buf {
+    position: absolute;
+    background: #D4682A;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .postre-buf span {
+    font-size: clamp(4px, 0.9vw, 7px);
+    color: white;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* Bottom salon labels */
+  .salon-bottom-labels {
+    position: absolute;
+    bottom: 2%;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 2%;
+  }
+
+  .bottom-label {
+    font-size: clamp(5px, 0.9vw, 7px);
+    color: #5C4A2A;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── MAP TOOLTIP ─── */
+  .map-tooltip {
+    display: none;
+    position: fixed;
+    background: var(--dark);
+    color: white;
+    padding: 0.4rem 0.7rem;
+    border-radius: 2px;
+    font-size: 0.7rem;
+    pointer-events: none;
+    z-index: 999;
+    white-space: nowrap;
+  }
+
+  .map-tooltip.visible { display: block; }
+
+  /* ─── SEARCH AGAIN ─── */
+  .btn-reset {
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 0.7rem;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    color: var(--warm-gray);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-reset:hover { border-color: var(--gold); color: var(--gold-dark); }
+
+  /* ─── ERROR ─── */
+  .error-msg {
+    display: none;
+    color: #C0392B;
+    font-size: 0.8rem;
+    text-align: center;
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .error-msg.visible { display: block; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: rgba(107,94,78,0.5);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">7 de Marzo · 2026</p>
+  <h1>Nicole & <em>José Manuel</em></h1>
+  <p class="subtitle">Vladilo · Subiabre</p>
+  <div class="divider"><span class="divider-star">✦</span></div>
+  <p style="font-size:0.75rem;color:var(--warm-gray);font-weight:300;letter-spacing:0.05em;">Ingresa tu nombre para encontrar tu mesa</p>
+</header>
+
+<div class="container">
+  <div class="search-card" id="searchCard">
+
+    <div class="field-group">
+      <!-- Apellido -->
+      <div class="field">
+        <label for="apellidoInput">Apellido</label>
+        <input type="text" id="apellidoInput" placeholder="Tu apellido" autocomplete="off">
+        <div class="suggestions-list" id="apellidoSuggestions"></div>
+      </div>
+
+      <!-- Nombre -->
+      <div class="field">
+        <label for="nombreInput">Nombre</label>
+        <input type="text" id="nombreInput" placeholder="Tu nombre" autocomplete="off">
+        <div class="suggestions-list" id="nombreSuggestions"></div>
+      </div>
+    </div>
+
+    <button class="btn-buscar" id="btnBuscar" disabled>
+      Ver mi mesa &nbsp;›
+    </button>
+
+    <p class="error-msg" id="errorMsg">No encontramos a esa persona en la lista. Verifica tu nombre.</p>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-panel" id="resultPanel">
+    <div class="result-header">
+      <p class="result-name" id="resultName"></p>
+      <div class="mesa-badge">
+        <span class="mesa-label">Mesa</span>
+        <span class="mesa-number" id="resultMesa"></span>
+      </div>
+      <div class="companion-box" id="companionBox" style="display:none">
+        <p class="companion-label">Tu acompañante en esta mesa</p>
+        <p class="companion-name" id="companionName"></p>
+      </div>
+    </div>
+
+    <div class="map-section">
+      <p class="map-title">Ubicación en el salón</p>
+      <div class="salon-map" id="salonMap">
+        <div class="salon-inner" id="salonInner">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-reset" id="btnReset">← Buscar otra persona</button>
+  </div>
+</div>
+
+<div class="map-tooltip" id="tooltip"></div>
+
+<footer>Matrimonio Vladilo · 240 pax · Salones 11 de Septiembre, Maipú & Javiera Carrera</footer>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+const GUESTS = [{"full":"Francisco Subiabre","first":"Francisco","last":"Subiabre","mesa":"Honor","companion":null},{"full":"Heralda Muñoz","first":"Heralda","last":"Muñoz","mesa":"Honor","companion":null},{"full":"Jose Luis Subiabre","first":"Jose Luis","last":"Subiabre","mesa":"Honor","companion":null},{"full":"Marta Rosas","first":"Marta","last":"Rosas","mesa":"Honor","companion":"Jose Luis Subiabre"},{"full":"Osvaldo Osorio","first":"Osvaldo","last":"Osorio","mesa":"Honor","companion":"Francisco Subiabre"},{"full":"Belen Vladilo","first":"Belen","last":"Vladilo","mesa":"Honor","companion":null},{"full":"Chloe Richard","first":"Chloe","last":"Richard","mesa":"Honor","companion":null},{"full":"Jorge Vladilo Daccarett","first":"Jorge","last":"Vladilo Daccarett","mesa":"Honor","companion":null},{"full":"Jorge Vladilo Villalobos","first":"Jorge","last":"Vladilo Villalobos","mesa":"Honor","companion":null},{"full":"Viviana Daccarett","first":"Viviana","last":"Daccarett","mesa":"Honor","companion":null},{"full":"Jose Manuel Subiabre","first":"Jose Manuel","last":"Subiabre","mesa":"Honor","companion":null},{"full":"Nicole Vladilo","first":"Nicole","last":"Vladilo","mesa":"Honor","companion":null},{"full":"Carmen Gloria Bull Villalobos","first":"Carmen Gloria","last":"Bull Villalobos","mesa":"1","companion":null},{"full":"Mario Bull","first":"Mario","last":"Bull","mesa":"1","companion":null},{"full":"Nanette Larrea","first":"Nanette","last":"Larrea","mesa":"1","companion":null},{"full":"Olga Villalobos","first":"Olga","last":"Villalobos","mesa":"1","companion":null},{"full":"Patricia Vladilo","first":"Patricia","last":"Vladilo","mesa":"1","companion":null},{"full":"Roberto Merlet","first":"Roberto","last":"Merlet","mesa":"1","companion":null},{"full":"Carlos Auger Hernandez","first":"Carlos","last":"Auger Hernandez","mesa":"1","companion":"María de Lourdes Elissalde"},{"full":"María de Lourdes Elissalde Villalobos","first":"María de Lourdes","last":"Elissalde Villalobos","mesa":"1","companion":null},{"full":"Maggie Haye Arrendondo","first":"Maggie","last":"Haye Arrendondo","mesa":"2","companion":null},{"full":"Cesar Ayub","first":"Cesar","last":"Ayub","mesa":"2","companion":null},{"full":"Dynelly Gidi","first":"Dynelly","last":"Gidi","mesa":"2","companion":null},{"full":"Fernando Gidi Papá","first":"Fernando","last":"Gidi","mesa":"2","companion":null},{"full":"Mabel Asfura","first":"Mabel","last":"Asfura","mesa":"2","companion":null},{"full":"Marlis Bohmer","first":"Marlis","last":"Bohmer","mesa":"2","companion":"Cesar Ayub"},{"full":"Eduardo Tagle","first":"Eduardo","last":"Tagle","mesa":"2","companion":null},{"full":"Silvia Sandoval","first":"Silvia","last":"Sandoval","mesa":"2","companion":"Eduardo Tagle"},{"full":"Mercedes Tagle","first":"Mercedes","last":"Tagle","mesa":"2","companion":null},{"full":"Alejandro Trapp Urquieta","first":"Alejandro","last":"Trapp Urquieta","mesa":"3","companion":"Mariela Amestica"},{"full":"Constanza Massiji","first":"Constanza","last":"Massiji","mesa":"3","companion":"Marcelo Massiji"},{"full":"Magdalena Echeverría","first":"Magdalena","last":"Echeverría","mesa":"3","companion":"Ricardo Rodriguez"},{"full":"Marcelo Massiji","first":"Marcelo","last":"Massiji","mesa":"3","companion":null},{"full":"Mariela Amestica Diaz","first":"Mariela","last":"Amestica Diaz","mesa":"3","companion":null},{"full":"Ricardo Rodriguez","first":"Ricardo","last":"Rodriguez","mesa":"3","companion":null},{"full":"Antuco Daccarett","first":"Antuco","last":"Daccarett","mesa":"3","companion":null},{"full":"Cristina Pau Cabello","first":"Cristina","last":"Pau Cabello","mesa":"4","companion":null},{"full":"Maximialiano Ochoa Juárez","first":"Maximialiano","last":"Ochoa Juárez","mesa":"4","companion":null},{"full":"Pilar Meza","first":"Pilar","last":"Meza","mesa":"4","companion":null},{"full":"Daniza Gavin","first":"Daniza","last":"Gavin","mesa":"4","companion":null},{"full":"Jan Sporna","first":"Jan","last":"Sporna","mesa":"4","companion":null},{"full":"Francisco Santander","first":"Francisco","last":"Santander","mesa":"4","companion":"Gabriela Manríquez"},{"full":"Gabriela Manríquez","first":"Gabriela","last":"Manríquez","mesa":"4","companion":null},{"full":"Ivo Nikiza Cornejo Vladilo","first":"Ivo","last":"Cornejo Vladilo","mesa":"5","companion":null},{"full":"Marcelo Álvarez Lemaitre","first":"Marcelo","last":"Álvarez Lemaitre","mesa":"5","companion":"Nevenka Iglesias"},{"full":"Nevenka Iglesias Vladilo","first":"Nevenka","last":"Iglesias Vladilo","mesa":"5","companion":null},{"full":"Paulina Andrea Figueroa Petricio","first":"Paulina Andrea","last":"Figueroa Petricio","mesa":"5","companion":"Ivo Cornejo"},{"full":"Pina Vladilo Cornejo","first":"Pina","last":"Vladilo Cornejo","mesa":"5","companion":null},{"full":"Roberto Lemaitre Moreno","first":"Roberto","last":"Lemaitre Moreno","mesa":"5","companion":"Verónica Iglesias"},{"full":"Ruben Guianatti Castillo","first":"Ruben","last":"Guianatti Castillo","mesa":"5","companion":"Pina Vladilo"},{"full":"Verónica Iglesias Vladilo","first":"Verónica","last":"Iglesias Vladilo","mesa":"5","companion":null},{"full":"Brigida Fernandez","first":"Brigida","last":"Fernandez","mesa":"6","companion":null},{"full":"Carolina Drápela","first":"Carolina","last":"Drápela","mesa":"6","companion":null},{"full":"Consuelo Peñaloza","first":"Consuelo","last":"Peñaloza","mesa":"6","companion":"Fernanda Tobar"},{"full":"Fernanda Tobar","first":"Fernanda","last":"Tobar","mesa":"6","companion":null},{"full":"María Antonieta Torres Gutiérrez","first":"María Antonieta","last":"Torres Gutiérrez","mesa":"6","companion":null},{"full":"Carolina Contreras","first":"Carolina","last":"Contreras","mesa":"6","companion":"María Belen Costa"},{"full":"María Belen Costa","first":"María Belen","last":"Costa","mesa":"6","companion":null},{"full":"Carlos Nazar Daccarett","first":"Carlos","last":"Nazar Daccarett","mesa":"7","companion":null},{"full":"Paula Mujica","first":"Paula","last":"Mujica","mesa":"7","companion":"Carlos Nazar"},{"full":"Carmen Gloria Manriquez","first":"Carmen Gloria","last":"Manriquez","mesa":"7","companion":"Victor Daccarett Reavi"},{"full":"Jorge Daccarett Bagna","first":"Jorge","last":"Daccarett Bagna","mesa":"7","companion":null},{"full":"Sofia Jottar","first":"Sofia","last":"Jottar","mesa":"7","companion":"Jorge Daccarett"},{"full":"Victor Daccarett Readi","first":"Victor","last":"Daccarett Readi","mesa":"7","companion":null},{"full":"Hugo Parada","first":"Hugo","last":"Parada","mesa":"7","companion":"Verónica Yunis"},{"full":"Verónica Yunis","first":"Verónica","last":"Yunis","mesa":"7","companion":null},{"full":"Beatriz Fuentes","first":"Beatriz","last":"Fuentes","mesa":"8","companion":null},{"full":"Javier Valladares","first":"Javier","last":"Valladares","mesa":"8","companion":null},{"full":"Giarella Aguilari","first":"Giarella","last":"Aguilari","mesa":"8","companion":"Roberto Weber"},{"full":"Roberto Weber","first":"Roberto","last":"Weber","mesa":"8","companion":null},{"full":"Alberto Menache","first":"Alberto","last":"Menache","mesa":"8","companion":"Marisol Fernandez"},{"full":"Arnoldo Leiva","first":"Arnoldo","last":"Leiva","mesa":"8","companion":"Paulina Fernandez"},{"full":"Marisol Fernandez","first":"Marisol","last":"Fernandez","mesa":"8","companion":null},{"full":"Paulina Fernandez","first":"Paulina","last":"Fernandez","mesa":"8","companion":null},{"full":"Aurora Viano Vidal","first":"Aurora","last":"Viano Vidal","mesa":"9","companion":"Ricardo Subiabre"},{"full":"Erika Muñoz","first":"Erika","last":"Muñoz","mesa":"9","companion":null},{"full":"Jaime Lopez","first":"Jaime","last":"Lopez","mesa":"9","companion":"Monica Muñoz"},{"full":"Luz Muñoz","first":"Luz","last":"Muñoz","mesa":"9","companion":"Erika Muñoz"},{"full":"Monica Subiabre","first":"Monica","last":"Subiabre","mesa":"9","companion":null},{"full":"Ricardo Subiabre Aguilar","first":"Ricardo","last":"Subiabre Aguilar","mesa":"9","companion":null},{"full":"Luis Vera","first":"Luis","last":"Vera","mesa":"9","companion":null},{"full":"Alberto Besa","first":"Alberto","last":"Besa","mesa":"9","companion":null},{"full":"Ignacia Canepa","first":"Ignacia","last":"Canepa","mesa":"10","companion":"Samuel Wainstein"},{"full":"Javiera Tapia","first":"Javiera","last":"Tapia","mesa":"10","companion":"Ricardo Ponce"},{"full":"Ricardo Ponce","first":"Ricardo","last":"Ponce","mesa":"10","companion":null},{"full":"Samuel Wainstein","first":"Samuel","last":"Wainstein","mesa":"10","companion":null},{"full":"Fernando Etcheverry","first":"Fernando","last":"Etcheverry","mesa":"10","companion":null},{"full":"Antonio Vladilo Cornejo","first":"Antonio","last":"Vladilo Cornejo","mesa":"11","companion":null},{"full":"Claudia Soto Barria","first":"Claudia","last":"Soto Barria","mesa":"11","companion":"Antonio Vladilo"},{"full":"Luz María Larrain Santa María","first":"Luz María","last":"Larrain Santa María","mesa":"11","companion":"Nicolás Triantafilo"},{"full":"Nicolas Triantafilo Vladilo","first":"Nicolas","last":"Triantafilo Vladilo","mesa":"11","companion":null},{"full":"Denise Hermansen Gotuzzo","first":"Denise","last":"Hermansen Gotuzzo","mesa":"11","companion":"Jorge Karzulovic"},{"full":"Jorge Karzulovic Mery","first":"Jorge","last":"Karzulovic Mery","mesa":"11","companion":null},{"full":"Maria Bernardita Karzulovic Mery","first":"Maria Bernardita","last":"Karzulovic Mery","mesa":"11","companion":null},{"full":"María Veronica Vladilo Vargas","first":"María Veronica","last":"Vladilo Vargas","mesa":"11","companion":"María Bernardita Karzulovic"},{"full":"Alejandro Aristegui Armijo","first":"Alejandro","last":"Aristegui Armijo","mesa":"12","companion":null},{"full":"Daniela Saltrón García","first":"Daniela","last":"Saltrón García","mesa":"12","companion":"Francisco Palacios"},{"full":"Diego Hormazabal","first":"Diego","last":"Hormazabal","mesa":"12","companion":null},{"full":"Francisco Palacios Illanes","first":"Francisco","last":"Palacios Illanes","mesa":"12","companion":null},{"full":"Gustavo Alarcón Santander","first":"Gustavo","last":"Alarcón Santander","mesa":"12","companion":null},{"full":"Karina Rodríguez Alvear","first":"Karina","last":"Rodríguez Alvear","mesa":"12","companion":null},{"full":"María Jesus Muñoz Acevedo","first":"María Jesus","last":"Muñoz Acevedo","mesa":"12","companion":"Gustavo Alarcon"},{"full":"Natalia Rodriguez","first":"Natalia","last":"Rodriguez","mesa":"12","companion":"Alejandro Aristegui"},{"full":"Emilia Ignacia Nicolini García","first":"Emilia Ignacia","last":"Nicolini García","mesa":"13","companion":null},{"full":"Alexander Robledo","first":"Alexander","last":"Robledo","mesa":"13","companion":"Katerine Apara"},{"full":"Javier Apara","first":"Javier","last":"Apara","mesa":"13","companion":null},{"full":"Katerine Apara Daccarett","first":"Katerine","last":"Apara Daccarett","mesa":"13","companion":null},{"full":"Camila Leon-Gavin","first":"Camila","last":"Leon-Gavin","mesa":"13","companion":null},{"full":"Nikki Leon-Gavin","first":"Nikki","last":"Leon-Gavin","mesa":"13","companion":null},{"full":"Francisca Vladilo Silva","first":"Francisca","last":"Vladilo Silva","mesa":"13","companion":null},{"full":"Juan Carlos Vladilo Silva","first":"Juan Carlos","last":"Vladilo Silva","mesa":"13","companion":null},{"full":"Francisca Parada","first":"Francisca","last":"Parada","mesa":"13","companion":null},{"full":"Juan de Dios Iraguen","first":"Juan de Dios","last":"Iraguen","mesa":"13","companion":"Fran Parada"},{"full":"Rosy Bochetti","first":"Rosy","last":"Bochetti","mesa":"14","companion":"Michael Hurley Jones"},{"full":"Cristóbal Fuentes León","first":"Cristóbal","last":"Fuentes León","mesa":"14","companion":null},{"full":"Javiera Fuentes","first":"Javiera","last":"Fuentes","mesa":"14","companion":null},{"full":"Jorge Fuentes Crovo","first":"Jorge","last":"Fuentes Crovo","mesa":"14","companion":"María Victoria León"},{"full":"María Victoria Leon Villalobos","first":"María Victoria","last":"Leon Villalobos","mesa":"14","companion":null},{"full":"Renzo Otero","first":"Renzo","last":"Otero","mesa":"14","companion":"Javiera Fuentes"},{"full":"Romina Parada Aranda","first":"Romina","last":"Parada Aranda","mesa":"14","companion":"Cristobal Fuentes"},{"full":"Rosy Bochetti Ojeda","first":"Rosy","last":"Bochetti Ojeda","mesa":"14","companion":null},{"full":"Alejandro Bull Villalobos","first":"Alejandro","last":"Bull Villalobos","mesa":"14","companion":null},{"full":"Jorge Bull Villalobos","first":"Jorge","last":"Bull Villalobos","mesa":"14","companion":null},{"full":"Paulina Toro Ojeda","first":"Paulina","last":"Toro Ojeda","mesa":"14","companion":"Jorge Bull"},{"full":"Vilma Venegas Lopez","first":"Vilma","last":"Venegas Lopez","mesa":"14","companion":"Alejandro Bull"},{"full":"Adriano Bochetti Rohrbon","first":"Adriano","last":"Bochetti Rohrbon","mesa":"15","companion":null},{"full":"Franco Mari Bochetti","first":"Franco","last":"Mari Bochetti","mesa":"15","companion":null},{"full":"Isabella Bochetti Rohrbon","first":"Isabella","last":"Bochetti Rohrbon","mesa":"15","companion":null},{"full":"Piero Mari Bochetti","first":"Piero","last":"Mari Bochetti","mesa":"15","companion":null},{"full":"Fernanda Villalon","first":"Fernanda","last":"Villalon","mesa":"16","companion":null},{"full":"Fernando Acosta Lopez","first":"Fernando","last":"Acosta Lopez","mesa":"16","companion":null},{"full":"Florencia de la Cerda","first":"Florencia","last":"de la Cerda","mesa":"16","companion":"Jorge Cisternas"},{"full":"Gregorio Alvarado","first":"Gregorio","last":"Alvarado","mesa":"16","companion":null},{"full":"Jorge Cisternas","first":"Jorge","last":"Cisternas","mesa":"16","companion":null},{"full":"María Ignacia Zilleruelo","first":"María Ignacia","last":"Zilleruelo","mesa":"16","companion":"Gregorio Alvarado"},{"full":"Nicolás Klagges Cuevas","first":"Nicolás","last":"Klagges Cuevas","mesa":"16","companion":"Fernanda Fillalón"},{"full":"Trinidad Carvallo Greene","first":"Trinidad","last":"Carvallo Greene","mesa":"16","companion":null},{"full":"Felipe Parada","first":"Felipe","last":"Parada","mesa":"17","companion":null},{"full":"Ignacia Jeame","first":"Ignacia","last":"Jeame","mesa":"17","companion":null},{"full":"Isidora Gomez","first":"Isidora","last":"Gomez","mesa":"17","companion":null},{"full":"Javiera Barbosa","first":"Javiera","last":"Barbosa","mesa":"17","companion":null},{"full":"Patricio Zamarin","first":"Patricio","last":"Zamarin","mesa":"17","companion":"Isidora Gómez"},{"full":"Macarena Uribe","first":"Macarena","last":"Uribe","mesa":"17","companion":"Arturo Hopperdietzel"},{"full":"Arturo Hopperdietzel","first":"Arturo","last":"Hopperdietzel","mesa":"17","companion":null},{"full":"Alicia Fernandez","first":"Alicia","last":"Fernandez","mesa":"18","companion":null},{"full":"Bastian Panades Rojas","first":"Bastian","last":"Panades Rojas","mesa":"18","companion":"Coni Fernandez"},{"full":"Constanza Fernández Coloma","first":"Constanza","last":"Fernández Coloma","mesa":"18","companion":null},{"full":"Kassandra Bustamante","first":"Kassandra","last":"Bustamante","mesa":"18","companion":"Alicia Fernandez"},{"full":"Paola Valencia","first":"Paola","last":"Valencia","mesa":"18","companion":null},{"full":"Patricio Gopelman","first":"Patricio","last":"Gopelman","mesa":"18","companion":"Sabrina Gutierrez"},{"full":"Sabrina Gutierrez","first":"Sabrina","last":"Gutierrez","mesa":"18","companion":null},{"full":"Gabriela Cuadra","first":"Gabriela","last":"Cuadra","mesa":"19","companion":null},{"full":"Gonzalo Riveros Calderon","first":"Gonzalo","last":"Riveros Calderon","mesa":"19","companion":"Jessica Hirmas"},{"full":"Jessica Hirmas Mualim","first":"Jessica","last":"Hirmas Mualim","mesa":"19","companion":null},{"full":"Matias Espinoza","first":"Matias","last":"Espinoza","mesa":"19","companion":"Pamela Valladares"},{"full":"Pamela Valladares","first":"Pamela","last":"Valladares","mesa":"19","companion":null},{"full":"Rocio Brañes","first":"Rocio","last":"Brañes","mesa":"19","companion":null},{"full":"Sebastián Pooquett","first":"Sebastián","last":"Pooquett","mesa":"19","companion":"Gabriela Cuadra"},{"full":"Joaquin Arce","first":"Joaquin","last":"Arce","mesa":"19","companion":null},{"full":"Stephanie Tabja","first":"Stephanie","last":"Tabja","mesa":"19","companion":null},{"full":"Bryan Gonzalez","first":"Bryan","last":"Gonzalez","mesa":"20","companion":null},{"full":"Camila Vargas Sandoval","first":"Camila","last":"Vargas Sandoval","mesa":"20","companion":null},{"full":"Helen Catherine Peña Torres","first":"Helen Catherine","last":"Peña Torres","mesa":"20","companion":null},{"full":"Jhennaret Vargas","first":"Jhennaret","last":"Vargas","mesa":"20","companion":null},{"full":"Nicolas Pulgar","first":"Nicolas","last":"Pulgar","mesa":"20","companion":"Romina Memblo"},{"full":"Romina Memblo","first":"Romina","last":"Memblo","mesa":"20","companion":null},{"full":"Atilio Cardenas","first":"Atilio","last":"Cardenas","mesa":"20","companion":"Paloma Rozas"},{"full":"Estefania Riquelme Ibáñez","first":"Estefania","last":"Riquelme Ibáñez","mesa":"20","companion":"Marcela Riquelme"},{"full":"Marcela Riquelme","first":"Marcela","last":"Riquelme","mesa":"20","companion":null},{"full":"Paloma Rozas Flores","first":"Paloma","last":"Rozas Flores","mesa":"20","companion":null},{"full":"Bastián Carcamo Subiabre","first":"Bastián","last":"Carcamo Subiabre","mesa":"21","companion":null},{"full":"Benjamin Subiabre","first":"Benjamin","last":"Subiabre","mesa":"21","companion":null},{"full":"Diego Carcamo","first":"Diego","last":"Carcamo","mesa":"21","companion":null},{"full":"Emilia Muñoz","first":"Emilia","last":"Muñoz","mesa":"21","companion":null},{"full":"Felipe Subiabre Viano","first":"Felipe","last":"Subiabre Viano","mesa":"21","companion":null},{"full":"Magdalena Adasme Eglinton","first":"Magdalena","last":"Adasme Eglinton","mesa":"21","companion":"Bastián Carcamo"},{"full":"Miguel Fuica Rebolledo","first":"Miguel","last":"Fuica Rebolledo","mesa":"21","companion":"Emilia Muñoz"},{"full":"Victor José Muñoz","first":"Victor José","last":"Muñoz","mesa":"21","companion":null},{"full":"Mario Hassi Thumala","first":"Mario","last":"Hassi Thumala","mesa":"22","companion":null},{"full":"Vilma Roman","first":"Vilma","last":"Roman","mesa":"22","companion":"Mario Hassi"},{"full":"Emilia Thumala Zaror","first":"Emilia","last":"Thumala Zaror","mesa":"22","companion":null},{"full":"María Alejandra Gidi Thumala","first":"María Alejandra","last":"Gidi Thumala","mesa":"22","companion":null},{"full":"Alfredo Gidi","first":"Alfredo","last":"Gidi","mesa":"22","companion":null},{"full":"David Sanchez","first":"David","last":"Sanchez","mesa":"22","companion":null},{"full":"Marisol Gidi","first":"Marisol","last":"Gidi","mesa":"22","companion":null},{"full":"Ximena Yunge","first":"Ximena","last":"Yunge","mesa":"22","companion":"Alfredo Gidi"},{"full":"Carolina Gidi Nazar","first":"Carolina","last":"Gidi Nazar","mesa":"22","companion":"José Hassi"},{"full":"José Hassi Thumala","first":"José","last":"Hassi Thumala","mesa":"22","companion":null},{"full":"Eduardo Otero","first":"Eduardo","last":"Otero","mesa":"23","companion":null},{"full":"Isidora Gómez Vladilo","first":"Isidora","last":"Gómez Vladilo","mesa":"23","companion":"Juan Agustín Gómez"},{"full":"Juan Agustín Gómez del Solar","first":"Juan Agustín","last":"Gómez del Solar","mesa":"23","companion":null},{"full":"Juan Pablo Noli","first":"Juan Pablo","last":"Noli","mesa":"23","companion":null},{"full":"Mónica Alvarez Gaubert","first":"Mónica","last":"Alvarez Gaubert","mesa":"23","companion":"Victor Hugo Araya"},{"full":"Paula Olivares Villanueva","first":"Paula","last":"Olivares Villanueva","mesa":"23","companion":"Juan Pablo Noli"},{"full":"Verónica Aparicio","first":"Verónica","last":"Aparicio","mesa":"23","companion":"Eduardo Otero"},{"full":"Victor Hugo Araya","first":"Victor Hugo","last":"Araya","mesa":"23","companion":null},{"full":"Felipe Perez Serrano","first":"Felipe","last":"Perez Serrano","mesa":"23","companion":null},{"full":"Gladys Guardia","first":"Gladys","last":"Guardia","mesa":"23","companion":"Felipe Perez"},{"full":"Adriano Bochetti Vladilo","first":"Adriano","last":"Bochetti Vladilo","mesa":"24","companion":null},{"full":"Carlos de la Cruz","first":"Carlos","last":"de la Cruz","mesa":"24","companion":"Daniela Bochetti"},{"full":"Daniela Bochetti","first":"Daniela","last":"Bochetti","mesa":"24","companion":null},{"full":"María Jesus Bochetti","first":"María Jesus","last":"Bochetti","mesa":"24","companion":null},{"full":"Piero Mari Asenjo","first":"Piero","last":"Mari Asenjo","mesa":"24","companion":null},{"full":"Sebastian Bochetti","first":"Sebastian","last":"Bochetti","mesa":"24","companion":null},{"full":"Silvia Rohrbon","first":"Silvia","last":"Rohrbon","mesa":"24","companion":null},{"full":"Alejandro Vilensky kuppermann","first":"Alejandro","last":"Vilensky Kuppermann","mesa":"24","companion":"María Soledad Bochetti"},{"full":"María Soledad Bochetti Fernández","first":"María Soledad","last":"Bochetti Fernández","mesa":"24","companion":null},{"full":"Alberto Morales Soto","first":"Alberto","last":"Morales Soto","mesa":"25","companion":null},{"full":"Aldo Marcone","first":"Aldo","last":"Marcone","mesa":"25","companion":null},{"full":"Anita Cecilia Henry","first":"Anita Cecilia","last":"Henry","mesa":"25","companion":"José Miguel Morales"},{"full":"Gonzalo Ortiz","first":"Gonzalo","last":"Ortiz","mesa":"25","companion":null},{"full":"Jose Miguel Morales","first":"Jose Miguel","last":"Morales","mesa":"25","companion":null},{"full":"Marcela Vera","first":"Marcela","last":"Vera","mesa":"25","companion":"Gonzalo Ortiz"},{"full":"Verónica Lazo Salgado","first":"Verónica","last":"Lazo Salgado","mesa":"25","companion":"Alberto Morales"},{"full":"Juan Carlos Vladilo","first":"Juan Carlos","last":"Vladilo","mesa":"25","companion":null},{"full":"Paulina Silva","first":"Paulina","last":"Silva","mesa":"25","companion":null},{"full":"Minoru Opsu","first":"Minoru","last":"Opsu","mesa":"26","companion":"Lya Toro Ferran"},{"full":"Hugo León Montecinos","first":"Hugo","last":"León Montecinos","mesa":"26","companion":null},{"full":"Marcia Navarette Acevedo","first":"Marcia","last":"Navarette Acevedo","mesa":"26","companion":"Hugo León"},{"full":"Margarita Aguilar","first":"Margarita","last":"Aguilar","mesa":"26","companion":"Pablo Barreda"},{"full":"Pablo Barreda","first":"Pablo","last":"Barreda","mesa":"26","companion":null},{"full":"Mariela Cantizano","first":"Mariela","last":"Cantizano","mesa":"26","companion":"Vedran Tomicic"},{"full":"Vedran Tomicic","first":"Vedran","last":"Tomicic","mesa":"26","companion":null},{"full":"Iván Leiva","first":"Iván","last":"Leiva","mesa":"27","companion":"Cecilia Hernandez"},{"full":"Eric Riesle Marinov","first":"Eric","last":"Riesle Marinov","mesa":"27","companion":null},{"full":"Iván Jorge Leiva Salinas","first":"Iván Jorge","last":"Leiva Salinas","mesa":"27","companion":null},{"full":"Juan Alfonso Claps","first":"Juan Alfonso","last":"Claps","mesa":"27","companion":null},{"full":"Karin Schaffer","first":"Karin","last":"Schaffer","mesa":"27","companion":"Alfonso Claps"},{"full":"Luis Felipe Zelada Martinez","first":"Luis Felipe","last":"Zelada Martinez","mesa":"27","companion":null},{"full":"Valeria Kutulas","first":"Valeria","last":"Kutulas","mesa":"27","companion":"Eric Riesle"},{"full":"Alfredo Tabja","first":"Alfredo","last":"Tabja","mesa":"28","companion":null},{"full":"Nicolás Jadue Najluf","first":"Nicolás","last":"Jadue Najluf","mesa":"28","companion":null},{"full":"Constanza Nazar Pishara","first":"Constanza","last":"Nazar Pishara","mesa":"28","companion":null}];
+
+// Fix multi-word first names from original parse
+// The raw data is good — use as-is
+
+// ═══════════════════════════════════════════════
+// TABLE POSITIONS on map (% of width, % of height)
+// Based on the floor plan image
+// ═══════════════════════════════════════════════
+const TABLE_POSITIONS = {
+  'Honor': { x: 50, y: 86 },
+  '1':  { x: 50, y: 70 },
+  '2':  { x: 30, y: 47 },
+  '3':  { x: 53, y: 30 },
+  '4':  { x: 42, y: 47 },
+  '5':  { x: 76, y: 58 },
+  '6':  { x: 68, y: 66 },
+  '7':  { x: 76, y: 80 },
+  '8':  { x: 63, y: 55 },
+  '9':  { x: 57, y: 70 },
+  '10': { x: 18, y: 57 },
+  '11': { x: 76, y: 73 },
+  '12': { x: 57, y: 62 },
+  '13': { x: 14, y: 70 },
+  '14': { x: 43, y: 30 },
+  '15': { x: 63, y: 30 },
+  '16': { x: 37, y: 62 },
+  '17': { x: 37, y: 77 },
+  '18': { x: 25, y: 70 },
+  '19': { x: 26, y: 57 },
+  '20': { x: 21, y: 65 },
+  '21': { x: 63, y: 76 },
+  '22': { x: 60, y: 43 },
+  '23': { x: 84, y: 47 },
+  '24': { x: 58, y: 43 },
+  '25': { x: 47, y: 62 },
+  '26': { x: 79, y: 40 },
+  '27': { x: 79, y: 30 },
+  '28': { x: 84, y: 62 },
+};
+
+// ═══════════════════════════════════════════════
+// NORMALIZE (remove accents, lowercase)
+// ═══════════════════════════════════════════════
+function normalize(str) {
+  return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+// ═══════════════════════════════════════════════
+// GET UNIQUE LAST NAMES
+// ═══════════════════════════════════════════════
+function getAllLastNames() {
+  const set = new Set();
+  GUESTS.forEach(g => {
+    // Add each word of last name independently for better matching
+    if (g.last) set.add(g.last.split(' ')[0]);
+  });
+  return [...set].sort();
+}
+
+// ═══════════════════════════════════════════════
+// SEARCH by last name (partial match)
+// ═══════════════════════════════════════════════
+function searchByLastName(query) {
+  if (query.length < 3) return [];
+  const q = normalize(query);
+  return GUESTS.filter(g => normalize(g.last).includes(q) || normalize(g.last.split(' ')[0]).startsWith(q));
+}
+
+function searchByFirstName(query, lastNameQuery) {
+  if (query.length < 3) return [];
+  const q = normalize(query);
+  const lq = normalize(lastNameQuery);
+  return GUESTS.filter(g =>
+    (normalize(g.last).includes(lq) || normalize(g.last.split(' ')[0]).startsWith(lq)) &&
+    normalize(g.first).includes(q)
+  );
+}
+
+// ═══════════════════════════════════════════════
+// FIND GUEST
+// ═══════════════════════════════════════════════
+function findGuest(firstName, lastName) {
+  const fn = normalize(firstName);
+  const ln = normalize(lastName);
+  return GUESTS.find(g =>
+    normalize(g.first) === fn &&
+    (normalize(g.last) === ln || normalize(g.last).startsWith(ln) || normalize(g.last.split(' ')[0]) === ln.split(' ')[0])
+  ) || GUESTS.find(g =>
+    normalize(g.first).startsWith(fn) &&
+    (normalize(g.last).includes(ln) || normalize(g.last.split(' ')[0]).startsWith(ln.split(' ')[0]))
+  );
+}
+
+// ═══════════════════════════════════════════════
+// HIGHLIGHT TEXT
+// ═══════════════════════════════════════════════
+function highlight(text, query) {
+  if (!query) return text;
+  const q = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(`(${q})`, 'gi'), '<mark>$1</mark>');
+}
+
+// ═══════════════════════════════════════════════
+// RENDER MAP
+// ═══════════════════════════════════════════════
+function renderMap(highlightMesa) {
+  const inner = document.getElementById('salonInner');
+  inner.innerHTML = '';
+
+  // Structural elements (positions in %)
+  const structs = [
+    { type: 'pista', x:0, y:10, w:14, h:75, label:'Pista de Baile' },
+    { type: 'barra', x:18, y:8, w:14, h:7, label:'Barra Bar' },
+    { type: 'hall',  x:38, y:3, w:24, h:12, label:'Hall de Ingreso' },
+    { type: 'bar',   x:64, y:8, w:8, h:7, label:'Bar' },
+    { type: 'buffet-postres', x:37, y:43, w:16, h:9, label:'Buffet Postres' },
+    { type: 'postre', x:79, y:12, w:10, h:12, label:'Postre' },
+    { type: 'buffet-postre-r', x:93, y:30, w:6, h:35, label:'Buffet\nPostre' },
+    { type: 'estacion', x:40, y:87, w:20, h:12, label:'Estac. Café\nTorta Centro' },
+  ];
+
+  structs.forEach(s => {
+    let el;
+    if (s.type === 'pista') {
+      el = document.createElement('div');
+      el.className = 'pista-baile';
+      el.innerHTML = `<span>${s.label}</span>`;
+    } else if (s.type === 'barra') {
+      el = document.createElement('div');
+      el.className = 'barra-bar';
+      el.innerHTML = `<span>${s.label}</span>`;
+    } else if (s.type === 'hall' || s.type === 'bar') {
+      el = document.createElement('div');
+      el.className = 'hall-ingreso';
+      el.innerHTML = `<span>${s.label}</span>`;
+    } else {
+      el = document.createElement('div');
+      el.className = 'postre-buf';
+      el.innerHTML = `<span>${s.label}</span>`;
+    }
+    el.style.cssText = `left:${s.x}%;top:${s.y}%;width:${s.w}%;height:${s.h}%;position:absolute;`;
+    inner.appendChild(el);
+  });
+
+  // Salon dividers
+  const divLeft = document.createElement('div');
+  divLeft.style.cssText = 'position:absolute;left:72%;top:0;width:1px;height:100%;background:rgba(92,74,42,0.3);';
+  inner.appendChild(divLeft);
+
+  // Bottom salon labels
+  const labels = [
+    {x:'5%', text:'Salón 11 de Septiembre'},
+    {x:'50%', text:'Salón Maipú'},
+    {x:'80%', text:'Salón Javiera Carrera'},
+  ];
+  labels.forEach(lb => {
+    const el = document.createElement('div');
+    el.className = 'bottom-label';
+    el.style.cssText = `position:absolute;bottom:1%;left:${lb.x};transform:translateX(-${lb.x==='5%'?'0':'50%'});`;
+    el.textContent = lb.text;
+    inner.appendChild(el);
+  });
+
+  // Tables
+  const tooltip = document.getElementById('tooltip');
+
+  Object.entries(TABLE_POSITIONS).forEach(([mesa, pos]) => {
+    const dot = document.createElement('div');
+    dot.className = 'table-dot' + (mesa === highlightMesa ? ' highlight' : '');
+    if (mesa === 'Honor') dot.classList.add('honor-dot');
+    dot.style.cssText = `left:${pos.x}%;top:${pos.y}%;`;
+    dot.innerHTML = `<span>${mesa === 'Honor' ? 'Honor' : mesa}</span>`;
+
+    // tooltip
+    dot.addEventListener('mouseenter', e => {
+      tooltip.textContent = `Mesa ${mesa}`;
+      tooltip.classList.add('visible');
+    });
+    dot.addEventListener('mousemove', e => {
+      tooltip.style.left = (e.clientX + 12) + 'px';
+      tooltip.style.top  = (e.clientY - 28) + 'px';
+    });
+    dot.addEventListener('mouseleave', () => tooltip.classList.remove('visible'));
+
+    inner.appendChild(dot);
+  });
+
+  // Scroll highlighted table into view if needed
+  if (highlightMesa) {
+    setTimeout(() => {
+      const pos = TABLE_POSITIONS[highlightMesa];
+      // map is fully visible usually, no scroll needed
+    }, 100);
+  }
+}
+
+// ═══════════════════════════════════════════════
+// AUTOCOMPLETE ENGINE
+// ═══════════════════════════════════════════════
+let activeIndex = -1;
+
+function showSuggestions(listEl, items, inputEl, onSelect, highlightQuery) {
+  listEl.innerHTML = '';
+  if (items.length === 0) {
+    listEl.classList.remove('active');
+    return;
+  }
+  items.slice(0, 8).forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'suggestion-item';
+    div.innerHTML = highlight(item, highlightQuery);
+    div.addEventListener('mousedown', e => {
+      e.preventDefault();
+      onSelect(item);
+      listEl.classList.remove('active');
+    });
+    listEl.appendChild(div);
+  });
+  listEl.classList.add('active');
+  activeIndex = -1;
+}
+
+function hideSuggestions(listEl) {
+  listEl.classList.remove('active');
+  activeIndex = -1;
+}
+
+function navigateSuggestions(listEl, dir) {
+  const items = listEl.querySelectorAll('.suggestion-item');
+  if (!items.length) return null;
+  items.forEach(i => i.classList.remove('active'));
+  activeIndex = Math.max(0, Math.min(items.length - 1, activeIndex + dir));
+  items[activeIndex].classList.add('active');
+  return items[activeIndex].textContent;
+}
+
+// ═══════════════════════════════════════════════
+// MAIN LOGIC
+// ═══════════════════════════════════════════════
+const apellidoInput  = document.getElementById('apellidoInput');
+const nombreInput    = document.getElementById('nombreInput');
+const apellidoSuggs  = document.getElementById('apellidoSuggestions');
+const nombreSuggs    = document.getElementById('nombreSuggestions');
+const btnBuscar      = document.getElementById('btnBuscar');
+const resultPanel    = document.getElementById('resultPanel');
+const searchCard     = document.getElementById('searchCard');
+const errorMsg       = document.getElementById('errorMsg');
+
+let selectedLastName = '';
+let selectedFirstName = '';
+
+function updateBtnState() {
+  const hasApellido = apellidoInput.value.trim().length >= 2;
+  const hasNombre   = nombreInput.value.trim().length >= 2;
+  btnBuscar.disabled = !(hasApellido && hasNombre);
+}
+
+// ── APELLIDO AUTOCOMPLETE ──
+apellidoInput.addEventListener('input', () => {
+  selectedLastName = '';
+  selectedFirstName = '';
+  nombreInput.value = '';
+  hideSuggestions(nombreSuggs);
+  errorMsg.classList.remove('visible');
+  updateBtnState();
+
+  const val = apellidoInput.value.trim();
+  if (val.length < 3) { hideSuggestions(apellidoSuggs); return; }
+
+  const matches = searchByLastName(val);
+  // Get unique first words of last names
+  const unique = [...new Set(matches.map(g => g.last.split(' ')[0]))].sort();
+  showSuggestions(apellidoSuggs, unique, apellidoInput, (selected) => {
+    apellidoInput.value = selected;
+    selectedLastName = selected;
+    // Populate nombre field with matching guests
+    const namesForLastName = GUESTS.filter(g =>
+      normalize(g.last).startsWith(normalize(selected)) ||
+      normalize(g.last.split(' ')[0]) === normalize(selected)
+    );
+    if (namesForLastName.length === 1) {
+      nombreInput.value = namesForLastName[0].first;
+      selectedFirstName = namesForLastName[0].first;
+    }
+    updateBtnState();
+  }, val);
+});
+
+apellidoInput.addEventListener('keydown', e => {
+  if (apellidoSuggs.classList.contains('active')) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); navigateSuggestions(apellidoSuggs, 1); }
+    if (e.key === 'ArrowUp')   { e.preventDefault(); navigateSuggestions(apellidoSuggs, -1); }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const active = apellidoSuggs.querySelector('.suggestion-item.active');
+      if (active) { active.dispatchEvent(new MouseEvent('mousedown')); }
+      else { hideSuggestions(apellidoSuggs); }
+    }
+    if (e.key === 'Escape') hideSuggestions(apellidoSuggs);
+  }
+});
+
+apellidoInput.addEventListener('blur', () => setTimeout(() => hideSuggestions(apellidoSuggs), 150));
+
+// ── NOMBRE AUTOCOMPLETE ──
+nombreInput.addEventListener('input', () => {
+  selectedFirstName = '';
+  errorMsg.classList.remove('visible');
+  updateBtnState();
+
+  const val = nombreInput.value.trim();
+  const lval = apellidoInput.value.trim();
+  if (val.length < 3) { hideSuggestions(nombreSuggs); return; }
+
+  const matches = searchByFirstName(val, lval);
+  const names = [...new Set(matches.map(g => g.first))].sort();
+  showSuggestions(nombreSuggs, names, nombreInput, (selected) => {
+    nombreInput.value = selected;
+    selectedFirstName = selected;
+    updateBtnState();
+  }, val);
+});
+
+nombreInput.addEventListener('keydown', e => {
+  if (nombreSuggs.classList.contains('active')) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); navigateSuggestions(nombreSuggs, 1); }
+    if (e.key === 'ArrowUp')   { e.preventDefault(); navigateSuggestions(nombreSuggs, -1); }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const active = nombreSuggs.querySelector('.suggestion-item.active');
+      if (active) { active.dispatchEvent(new MouseEvent('mousedown')); }
+      else { hideSuggestions(nombreSuggs); }
+    }
+    if (e.key === 'Escape') hideSuggestions(nombreSuggs);
+  } else if (e.key === 'Enter' && !btnBuscar.disabled) {
+    btnBuscar.click();
+  }
+});
+
+nombreInput.addEventListener('blur', () => setTimeout(() => hideSuggestions(nombreSuggs), 150));
+
+// ── BUSCAR ──
+btnBuscar.addEventListener('click', () => {
+  const firstName = nombreInput.value.trim();
+  const lastName  = apellidoInput.value.trim();
+
+  const guest = findGuest(firstName, lastName);
+
+  errorMsg.classList.remove('visible');
+
+  if (!guest) {
+    errorMsg.classList.add('visible');
+    return;
+  }
+
+  // Fill result
+  document.getElementById('resultName').textContent = guest.full;
+  document.getElementById('resultMesa').textContent = guest.mesa === 'Honor' ? 'Honor' : guest.mesa;
+
+  const compBox  = document.getElementById('companionBox');
+  const compName = document.getElementById('companionName');
+  if (guest.companion) {
+    compBox.style.display = 'block';
+    compName.textContent  = guest.companion;
+  } else {
+    compBox.style.display = 'none';
+  }
+
+  resultPanel.classList.add('visible');
+  renderMap(guest.mesa);
+
+  // Scroll to result
+  setTimeout(() => resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+});
+
+// ── RESET ──
+document.getElementById('btnReset').addEventListener('click', () => {
+  apellidoInput.value  = '';
+  nombreInput.value    = '';
+  selectedLastName     = '';
+  selectedFirstName    = '';
+  resultPanel.classList.remove('visible');
+  errorMsg.classList.remove('visible');
+  updateBtnState();
+  searchCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// Initial state
+updateBtnState();
+</script>
+</body>
+</html>
